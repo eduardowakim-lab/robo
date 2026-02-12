@@ -12,17 +12,9 @@
       --face1:#12385a;
       --face2:#0a1f33;
 
-      --eyeWhite:#e9fbff;
       --iris1:#6ad0ff;
       --iris2:#2ea9ff;
       --glow: rgba(80, 190, 255, .35);
-
-      --cheek: rgba(255, 140, 170, .28);
-
-      --mouth1:#1a0a0f;
-      --mouth2:#0c0507;
-      --lip: rgba(255,255,255,.08);
-      --tongue:#ff3b3b;
 
       --btn1:#39c6ff;
       --btn2:#2a8bff;
@@ -62,7 +54,6 @@
       overflow:hidden;
     }
 
-    /* brilho suave */
     .face::before{
       content:"";
       position:absolute;
@@ -71,20 +62,6 @@
       transform: translate(12%, 8%) rotate(18deg);
       filter: blur(2px);
     }
-
-    /* bochechas */
-    .cheek{
-      position:absolute;
-      top: 44%;
-      width: 22%;
-      height: 14%;
-      border-radius: 999px;
-      background: radial-gradient(circle at 50% 50%, rgba(255,160,190,.55), transparent 70%);
-      opacity: .9;
-      filter: blur(.2px);
-    }
-    .cheek.left{ left: 12%; }
-    .cheek.right{ right: 12%; }
 
     .meter{
       position:absolute;
@@ -103,7 +80,6 @@
       background: rgba(120,220,255,.92);
     }
 
-    /* OLHOS */
     .eyes{
       position:absolute;
       top: 22%;
@@ -132,7 +108,6 @@
       overflow:hidden;
     }
 
-    /* pupila + brilhos */
     .pupil{
       position:absolute;
       left:50%;
@@ -146,7 +121,6 @@
       opacity: .95;
     }
 
-    /* “sobrancelha feliz” */
     .brow{
       position:absolute;
       top: 6%;
@@ -157,11 +131,9 @@
       border-top-right-radius: 999px;
       border-top: 10px solid rgba(255,255,255,.10);
       transform: rotate(-6deg);
-      filter: blur(.1px);
     }
     .eye.right .brow{ transform: rotate(6deg); }
 
-    /* pálpebra (blink) */
     .lid{
       position:absolute;
       inset:-2px;
@@ -180,7 +152,18 @@
       96% { transform: translateY(-110%); }
     }
 
-    /* BOCA (sorriso que abre) */
+    .cheek{
+      position:absolute;
+      top: 44%;
+      width: 22%;
+      height: 14%;
+      border-radius: 999px;
+      background: radial-gradient(circle at 50% 50%, rgba(255,160,190,.55), transparent 70%);
+      opacity: .85;
+    }
+    .cheek.left{ left: 12%; }
+    .cheek.right{ right: 12%; }
+
     .mouth-wrap{
       position:absolute;
       left:50%;
@@ -195,8 +178,8 @@
     .mouth{
       width: 100%;
       height: 52%;
-      border-radius: 0 0 999px 999px; /* “U” */
-      background: linear-gradient(var(--mouth1), var(--mouth2));
+      border-radius: 0 0 999px 999px;
+      background: linear-gradient(#1a0a0f, #0c0507);
       box-shadow:
         0 14px 26px rgba(0,0,0,.45),
         inset 0 6px 14px rgba(255,255,255,.05);
@@ -206,7 +189,6 @@
       transform-origin: center;
     }
 
-    /* “lábio” dando carinha de sorriso */
     .smile-line{
       position:absolute;
       top: -32%;
@@ -216,11 +198,9 @@
       border-radius: 999px;
       border: 6px solid rgba(255,255,255,.09);
       border-color: rgba(255,255,255,.11) transparent transparent transparent;
-      transform: rotate(0deg);
       pointer-events:none;
     }
 
-    /* dentinhos fofos */
     .teeth{
       position:absolute;
       top: 6%;
@@ -229,11 +209,9 @@
       height: 22%;
       border-radius: 0 0 16px 16px;
       background: rgba(255,255,255,.85);
-      opacity: .0; /* aparece só quando abre */
-      filter: blur(.1px);
+      opacity: 0;
     }
 
-    /* Língua */
     .tongue{
       position:absolute;
       left:50%;
@@ -242,12 +220,12 @@
       width: 62%;
       height: 78%;
       border-radius: 999px 999px 70% 70%;
-      background: radial-gradient(circle at 50% 35%, #ff9a9a 0 18%, var(--tongue) 55%, #c71818 100%);
+      background: radial-gradient(circle at 50% 35%, #ff9a9a 0 18%, #ff3b3b 55%, #c71818 100%);
       box-shadow: inset 0 -10px 18px rgba(0,0,0,.25);
       opacity: 0;
     }
 
-    /* BOTÃO (microfone) */
+    /* Botão */
     .micBtn{
       position:absolute;
       inset:0;
@@ -270,16 +248,21 @@
       font-weight: 800;
       font-size: 18px;
       color: var(--btnText);
-      background: linear-gradient(135deg, rgba(57,198,255,1), rgba(42,139,255,1));
+      background: linear-gradient(135deg, var(--btn1), var(--btn2));
       box-shadow:
         0 18px 36px rgba(0,0,0,.35),
         inset 0 0 0 2px rgba(255,255,255,.25);
-      transition: transform .12s ease, filter .12s ease;
       max-width: min(360px, 86vw);
+      transition: transform .12s ease, filter .12s ease, opacity .12s ease;
     }
     .micBtn button:active{
       transform: scale(.98);
       filter: brightness(1.03);
+    }
+    .micBtn button:disabled{
+      cursor: default;
+      opacity: .85;
+      filter: grayscale(.08);
     }
 
     .micIcon{
@@ -294,20 +277,20 @@
     }
     .micIcon svg{ width: 22px; height: 22px; }
 
-    .sub{
-      font-size: 13px;
-      font-weight: 650;
-      opacity:.95;
-      margin-top: 6px;
-    }
     .btnText{
       display:flex;
       flex-direction:column;
       line-height:1.05;
       text-align:left;
     }
+    .btnTitle{ font-size: 18px; }
+    .sub{
+      font-size: 13px;
+      font-weight: 650;
+      opacity:.95;
+      margin-top: 6px;
+    }
 
-    /* mensagem pequena embaixo */
     .hint{
       position:absolute;
       left:0; right:0; bottom: 10px;
@@ -375,14 +358,14 @@
             </svg>
           </span>
           <span class="btnText">
-            <span>Ligar microfone</span>
-            <span class="sub">Toque aqui e deixe o rostinho “falar” 😊</span>
+            <span class="btnTitle" id="btnTitle">Ligar microfone</span>
+            <span class="sub" id="btnSub">Toque aqui e deixe o rostinho “falar” 😊</span>
           </span>
         </button>
       </div>
 
       <div class="hint" id="hint">
-        <div class="pill">
+        <div class="pill" id="pillText">
           <strong>Dica:</strong> se der “negado”, abre o cadeado do navegador e permite o microfone.
         </div>
       </div>
@@ -398,15 +381,19 @@
   const tongue = document.getElementById("tongue");
   const teeth = document.getElementById("teeth");
   const bar = document.getElementById("bar");
+
   const micBtn = document.getElementById("micBtn");
   const startBtn = document.getElementById("startBtn");
+  const btnTitle = document.getElementById("btnTitle");
+  const btnSub = document.getElementById("btnSub");
   const hint = document.getElementById("hint");
+  const pillText = document.getElementById("pillText");
 
-  // Ajustes de sensibilidade
-  const SENS = 2.05;      // força da boca
-  const OPEN_MIN = 0.85;  // boca “sorrindo” mesmo em silêncio
-  const OPEN_MAX = 1.85;  // máximo de abertura
-  const SMOOTH = 0.22;    // suavização
+  // Sensibilidade
+  const SENS = 2.05;
+  const OPEN_MIN = 0.85;
+  const OPEN_MAX = 1.85;
+  const SMOOTH = 0.22;
 
   let smoothLevel = 0;
 
@@ -434,14 +421,43 @@
     }catch(_){}
   }
 
+  function setButtonState(state){
+    // state: "idle" | "loading" | "ok"
+    if (state === "idle"){
+      startBtn.disabled = false;
+      btnTitle.textContent = "Ligar microfone";
+      btnSub.textContent = "Toque aqui e deixe o rostinho “falar” 😊";
+    } else if (state === "loading"){
+      startBtn.disabled = true;
+      btnTitle.textContent = "Aguarde…";
+      btnSub.textContent = "Abrindo permissão do microfone…";
+    } else if (state === "ok"){
+      startBtn.disabled = true;
+      btnTitle.textContent = "Microfone ligado ✅";
+      btnSub.textContent = "Pronto! Pode falar 🙂";
+    }
+  }
+
   async function startMic(){
+    // Firefox às vezes “engole” múltiplos cliques: travamos aqui
     if (running) return;
+
     running = true;
+    setButtonState("loading");
 
     try{
+      // checagens básicas
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+        throw new Error("getUserMedia não disponível neste navegador.");
+      }
+
       const AC = window.AudioContext || window.webkitAudioContext;
       audioCtx = new AC();
-      if (audioCtx.state === "suspended") await audioCtx.resume();
+
+      // algumas versões precisam de resume() após gesto
+      if (audioCtx.state === "suspended") {
+        try { await audioCtx.resume(); } catch(_) {}
+      }
 
       stream = await navigator.mediaDevices.getUserMedia({
         audio: {
@@ -455,20 +471,25 @@
       analyser = audioCtx.createAnalyser();
       analyser.fftSize = 1024;
       data = new Uint8Array(analyser.fftSize);
+
       source.connect(analyser);
 
-      // some com o botão após ativar
-      micBtn.style.display = "none";
+      setButtonState("ok");
       hint.style.display = "none";
+
+      // mostra OK e some
+      setTimeout(() => { micBtn.style.display = "none"; }, 800);
 
       loop();
     } catch (e){
       running = false;
       stopStream();
+      setButtonState("idle");
+
       hint.style.display = "grid";
-      hint.querySelector(".pill").innerHTML =
+      pillText.innerHTML =
         "<strong>Ops!</strong> Não consegui acessar o microfone.<br/>" +
-        "Verifique permissões do site (cadeado na barra).";
+        "No Firefox, vá no cadeado do site → Permissões → Microfone → <strong>Permitir</strong>.";
       console.error(e);
     }
   }
@@ -488,13 +509,13 @@
     const pct = clamp(level * 120, 0, 100);
     bar.style.width = pct + "%";
 
-    // boca: abre e “sorri”
+    // boca abre/sorri
     const open = clamp(OPEN_MIN + level * (OPEN_MAX - OPEN_MIN), OPEN_MIN, OPEN_MAX);
     const mouthH = clamp(52 + level * 95, 48, 140);
     mouth.style.height = mouthH + "%";
     mouth.style.transform = `scaleY(${open})`;
 
-    // dentinhos aparecem quando abre um pouco
+    // dentinhos
     const teethOn = clamp((level - 0.04) * 8, 0, 1);
     teeth.style.opacity = teethOn.toFixed(2);
 
@@ -507,9 +528,8 @@
     requestAnimationFrame(loop);
   }
 
-  // botão intuitivo
-  startBtn.addEventListener("pointerdown", startMic, { passive:true });
-  startBtn.addEventListener("touchstart", startMic, { passive:true });
+  // ✅ evento mais confiável no Firefox
+  startBtn.addEventListener("click", startMic);
 
 })();
 </script>
