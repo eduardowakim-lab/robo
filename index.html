@@ -1,282 +1,347 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Boca que mexe com som (microfone)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rosto com áudio</title>
   <style>
-    :root { --bg: #0b0f14; --fg: #e9eef6; }
-    body {
-      margin: 0; min-height: 100vh; display: grid; place-items: center;
-      background: radial-gradient(1200px 800px at 50% 30%, #162235 0%, var(--bg) 60%);
-      color: var(--fg); font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      user-select: none;
+    :root{
+      --bg1:#06121f;
+      --bg2:#02060c;
+      --face:#0b1a2a;
+      --eye:#6ad0ff;
+      --eye2:#2ea9ff;
+      --glow: rgba(80, 190, 255, .35);
+      --mouth:#0a0a0a;
+      --tongue:#ff3b3b;
+      --lip:#141414;
     }
-    .wrap { width: min(520px, 92vw); text-align: center; }
-    .face {
-      width: min(320px, 70vw);
-      aspect-ratio: 1 / 1;
-      margin: 10px auto 18px;
-      background: rgba(255,255,255,.06);
-      border: 1px solid rgba(255,255,255,.12);
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      background: radial-gradient(1200px 700px at 50% 35%, var(--bg1), var(--bg2));
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:#cfeaff;
+      user-select:none;
+      touch-action: manipulation;
+    }
+    .wrap{
+      width:min(520px, 92vw);
+      aspect-ratio: 1/1;
+      display:grid;
+      place-items:center;
+      position:relative;
+    }
+    .face{
+      width:100%;
+      height:100%;
       border-radius: 28px;
-      box-shadow: 0 20px 60px rgba(0,0,0,.45);
-      display: grid;
-      place-items: center;
-      padding: 22px;
+      background: radial-gradient(900px 700px at 50% 20%, #0d2237, var(--face));
+      box-shadow:
+        0 24px 60px rgba(0,0,0,.55),
+        inset 0 0 0 2px rgba(255,255,255,.04);
+      position:relative;
+      overflow:hidden;
     }
-    .eyes {
+
+    /* brilho suave */
+    .face::before{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background: radial-gradient(closest-side, rgba(120,220,255,.10), transparent 70%);
+      transform: translate(15%, 10%) rotate(20deg);
+      filter: blur(2px);
+    }
+
+    .eyes{
+      position:absolute;
+      top: 26%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 78%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap: 12%;
+    }
+
+    .eye{
+      width: 36%;
+      aspect-ratio: 1/1;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 35% 35%, #ffffff 0 10%, transparent 11%),
+        radial-gradient(circle at 60% 60%, rgba(255,255,255,.65) 0 6%, transparent 7%),
+        radial-gradient(circle at 50% 55%, var(--eye) 0 42%, var(--eye2) 60%, #0b4a74 100%);
+      box-shadow:
+        0 0 40px var(--glow),
+        inset 0 -18px 28px rgba(0,0,0,.25),
+        inset 0 0 0 3px rgba(255,255,255,.07);
+      position:relative;
+      transform-origin:center;
+      overflow:hidden;
+    }
+
+    /* pálpebra (blink) */
+    .lid{
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(700px 400px at 50% 0%, rgba(255,255,255,.07), rgba(0,0,0,0) 60%),
+                  linear-gradient(#0a1a2a, #07121c);
+      transform: translateY(-110%);
+      border-radius: 999px;
+      animation: blink 4.3s infinite;
+      opacity: .95;
+    }
+    /* piscar com variação */
+    .eye.right .lid{ animation-delay: .2s; }
+    @keyframes blink{
+      0%, 92%, 100% { transform: translateY(-110%); }
+      94% { transform: translateY(-10%); }
+      95% { transform: translateY(15%); }
+      96% { transform: translateY(-110%); }
+    }
+
+    /* Boca */
+    .mouth-wrap{
+      position:absolute;
+      left:50%;
+      bottom: 22%;
+      transform: translateX(-50%);
+      width: 28%;
+      height: 20%;
+      display:grid;
+      place-items:center;
+    }
+
+    .mouth{
       width: 100%;
-      display: flex;
-      justify-content: space-between;
-      padding: 18px 22px 8px;
-      box-sizing: border-box;
-    }
-    .eye {
-      width: 26%;
-      aspect-ratio: 1 / 1;
+      height: 42%;
       border-radius: 999px;
-      background: rgba(255,255,255,.09);
-      border: 1px solid rgba(255,255,255,.12);
-      display: grid;
-      place-items: center;
-      position: relative;
-      overflow: hidden;
+      background: linear-gradient(#0c0c0c, var(--mouth));
+      box-shadow:
+        0 14px 26px rgba(0,0,0,.45),
+        inset 0 6px 14px rgba(255,255,255,.04);
+      position:relative;
+      overflow:hidden;
+      border: 2px solid rgba(255,255,255,.05);
+      transform-origin: center;
     }
-    .pupil {
-      width: 42%;
-      aspect-ratio: 1 / 1;
+
+    /* lábio superior (um detalhe) */
+    .mouth::before{
+      content:"";
+      position:absolute;
+      left: 12%;
+      right: 12%;
+      top: -18%;
+      height: 60%;
       border-radius: 999px;
-      background: rgba(233,238,246,.9);
-      filter: drop-shadow(0 6px 10px rgba(0,0,0,.35));
-      transform: translateY(6%);
+      background: radial-gradient(closest-side, rgba(255,255,255,.06), transparent 70%);
       opacity: .9;
     }
 
-    .mouth-area { width: 100%; display: grid; place-items: center; padding-top: 6px; }
-    .mouth {
-      width: 64%;
-      height: 26%;
-      border-radius: 18px 18px 28px 28px;
-      background: rgba(0,0,0,.28);
-      border: 1px solid rgba(255,255,255,.12);
-      position: relative;
-      overflow: hidden;
-      transform-origin: center;
-    }
-    .lip {
-      position: absolute; inset: 0;
-      border-radius: inherit;
-      background: linear-gradient(to bottom, rgba(255,255,255,.10), rgba(255,255,255,0));
-      pointer-events: none;
-    }
-    .teeth {
-      position: absolute;
-      left: 10%;
-      right: 10%;
-      top: 10%;
-      height: 18%;
-      background: rgba(233,238,246,.55);
-      border-radius: 10px;
+    /* Língua */
+    .tongue{
+      position:absolute;
+      left:50%;
+      bottom:-10%;
+      transform: translateX(-50%);
+      width: 62%;
+      height: 70%;
+      border-radius: 999px 999px 70% 70%;
+      background: radial-gradient(circle at 50% 35%, #ff8b8b 0 18%, var(--tongue) 55%, #c71818 100%);
+      box-shadow: inset 0 -10px 18px rgba(0,0,0,.25);
       opacity: 0;
-      transition: opacity 120ms linear;
-    }
-    .tongue {
-      position: absolute;
-      left: 22%;
-      right: 22%;
-      bottom: -12%;
-      height: 55%;
-      background: rgba(255,105,135,.45);
-      border-radius: 999px;
-      opacity: .0;
-      transform: translateY(30%);
-      transition: opacity 120ms linear;
+      filter: saturate(1.05);
     }
 
-    .controls {
-      display: grid;
-      gap: 10px;
+    /* dicas / overlay */
+    .hint{
+      position:absolute;
+      inset:0;
+      display:grid;
+      place-items:end center;
+      padding: 18px;
+      text-align:center;
+      pointer-events:none;
+    }
+    .pill{
+      pointer-events:none;
+      background: rgba(0,0,0,.35);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 999px;
+      padding: 10px 14px;
+      backdrop-filter: blur(8px);
+      font-size: 14px;
+      line-height: 1.25;
+      opacity:.95;
+    }
+    .pill strong{ color:#fff; font-weight:700; }
+
+    .meter{
+      position:absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      height: 8px;
+      border-radius: 999px;
       background: rgba(255,255,255,.06);
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 16px;
-      padding: 14px;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.08);
     }
-    button {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,.16);
-      background: rgba(233,238,246,.10);
-      color: var(--fg);
-      font-size: 16px;
+    .meter > div{
+      height:100%;
+      width:0%;
+      background: rgba(120,220,255,.9);
     }
-    button:active { transform: translateY(1px); }
-    .row { display: grid; gap: 6px; text-align: left; }
-    label { font-size: 13px; opacity: .9; }
-    input[type="range"] { width: 100%; }
-    .status { font-size: 13px; opacity: .85; line-height: 1.35; }
-    .hint { font-size: 12px; opacity: .75; }
-    a { color: #b8d4ff; }
+
+    /* reduz “animação” se user preferir */
+    @media (prefers-reduced-motion: reduce){
+      .lid{ animation:none; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="face" aria-label="Rosto">
-      <div style="width:100%">
-        <div class="eyes">
-          <div class="eye"><div class="pupil"></div></div>
-          <div class="eye"><div class="pupil"></div></div>
-        </div>
+  <div class="wrap" id="startArea" aria-label="Toque para iniciar">
+    <div class="face">
+      <div class="meter"><div id="bar"></div></div>
 
-        <div class="mouth-area">
-          <div class="mouth" id="mouth">
-            <div class="teeth" id="teeth"></div>
-            <div class="tongue" id="tongue"></div>
-            <div class="lip"></div>
-          </div>
+      <div class="eyes">
+        <div class="eye left">
+          <div class="lid"></div>
+        </div>
+        <div class="eye right">
+          <div class="lid"></div>
         </div>
       </div>
-    </div>
 
-    <div class="controls">
-      <button id="btn">▶️ Ativar microfone</button>
-
-      <div class="row">
-        <label>Sensibilidade (quanto menor, mais fácil mexer)</label>
-        <input id="sens" type="range" min="0.5" max="6" value="2.2" step="0.1" />
+      <div class="mouth-wrap">
+        <div class="mouth" id="mouth">
+          <div class="tongue" id="tongue"></div>
+        </div>
       </div>
 
-      <div class="row">
-        <label>Suavização (menos tremido)</label>
-        <input id="smooth" type="range" min="0" max="0.95" value="0.75" step="0.01" />
-      </div>
-
-      <div class="status" id="status">Pronto. Toque em “Ativar microfone”.</div>
-      <div class="hint">
-        Obs.: navegador não lê o “som do sistema”; ele mexe com o áudio captado pelo microfone.
-        Se você quer que reaja ao som do próprio celular, aumente um pouco o volume e deixe perto do mic.
+      <div class="hint" id="hint">
+        <div class="pill">
+          <strong>Toque na tela</strong> para liberar o microfone.<br/>
+          (Browsers não permitem iniciar sozinho.)
+        </div>
       </div>
     </div>
   </div>
 
-  <script>
-    const btn = document.getElementById('btn');
-    const statusEl = document.getElementById('status');
-    const mouth = document.getElementById('mouth');
-    const teeth = document.getElementById('teeth');
-    const tongue = document.getElementById('tongue');
-    const sens = document.getElementById('sens');
-    const smooth = document.getElementById('smooth');
+<script>
+(() => {
+  let audioCtx, analyser, data, stream;
+  let running = false;
 
-    let audioCtx, analyser, data, stream, rafId;
-    let running = false;
-    let smoothed = 0;
+  const mouth = document.getElementById("mouth");
+  const tongue = document.getElementById("tongue");
+  const bar = document.getElementById("bar");
+  const hint = document.getElementById("hint");
+  const startArea = document.getElementById("startArea");
 
-    function setStatus(msg) { statusEl.textContent = msg; }
+  // Ajustes de sensibilidade (mobile costuma precisar disso)
+  const SENS = 1.9;      // aumenta “força” da boca
+  const OPEN_MIN = 0.38; // altura base da boca
+  const OPEN_MAX = 1.65; // máximo de abertura
+  const SMOOTH = 0.22;   // suavização (0 = sem)
 
-    function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  let smoothLevel = 0;
 
-    function animate() {
-      if (!running) return;
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
 
-      analyser.getByteTimeDomainData(data);
-
-      // Calcula "volume" aproximado (RMS) da forma de onda
-      let sum = 0;
-      for (let i = 0; i < data.length; i++) {
-        const x = (data[i] - 128) / 128; // -1..1
-        sum += x * x;
-      }
-      const rms = Math.sqrt(sum / data.length); // ~0..1
-
-      // Ajustes de sensibilidade e suavização
-      const sensitivity = parseFloat(sens.value);   // menor = mais sensível
-      const smoothing = parseFloat(smooth.value);   // 0..0.95
-
-      // Normaliza e amplia o movimento
-      let target = clamp((rms * 10) / sensitivity, 0, 1);
-
-      // Suaviza (evita tremedeira)
-      smoothed = smoothed * smoothing + target * (1 - smoothing);
-
-      // Mapeia para abertura da boca
-      const open = smoothed; // 0..1
-      const mouthScaleY = 0.35 + open * 1.9; // altura
-      const mouthScaleX = 1.0 - open * 0.08; // leve "aperto" ao abrir
-      const mouthRadius = 18 + open * 26;
-
-      mouth.style.transform = `scale(${mouthScaleX.toFixed(3)}, ${mouthScaleY.toFixed(3)})`;
-      mouth.style.borderRadius = `${mouthRadius}px`;
-
-      // Dentes e língua aparecem só quando abre mais
-      const show = open > 0.18 ? 1 : 0;
-      teeth.style.opacity = show ? 0.75 : 0;
-      tongue.style.opacity = open > 0.28 ? 0.75 : 0;
-
-      rafId = requestAnimationFrame(animate);
+  function computeRms(bytes){
+    // bytes: 0..255, centro ~128
+    let sum = 0;
+    for (let i=0;i<bytes.length;i++){
+      const n = (bytes[i] - 128) / 128;
+      sum += n*n;
     }
+    return Math.sqrt(sum / bytes.length);
+  }
 
-    async function start() {
-      try {
-        setStatus("Pedindo permissão do microfone...");
-        stream = await navigator.mediaDevices.getUserMedia({
-          audio: {
-            echoCancellation: true,
-            noiseSuppression: true,
-            autoGainControl: true
-          }
-        });
+  async function startMic(){
+    if (running) return;
+    running = true;
 
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const source = audioCtx.createMediaStreamSource(stream);
+    try{
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
 
-        analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 1024;
-        data = new Uint8Array(analyser.fftSize);
+      // destrava no gesto do usuário
+      if (audioCtx.state === "suspended") await audioCtx.resume();
 
-        source.connect(analyser);
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: false,
+          noiseSuppression: false,
+          autoGainControl: true
+        }
+      });
 
-        running = true;
-        btn.textContent = "⏹️ Parar";
-        setStatus("Ativo! Fale perto do microfone (ou deixe o som do celular ‘vazar’ pro mic).");
-        animate();
-      } catch (err) {
-        console.error(err);
-        setStatus("Não deu permissão ou o microfone não está disponível. Abra no Chrome/Safari e permita o microfone.");
-      }
-    }
+      const source = audioCtx.createMediaStreamSource(stream);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 1024;
+      data = new Uint8Array(analyser.fftSize);
 
-    function stop() {
+      source.connect(analyser);
+
+      hint.style.display = "none";
+      loop();
+    } catch (e){
       running = false;
-      btn.textContent = "▶️ Ativar microfone";
-      setStatus("Parado.");
-
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = null;
-
-      if (stream) {
-        stream.getTracks().forEach(t => t.stop());
-        stream = null;
-      }
-      if (audioCtx) {
-        audioCtx.close();
-        audioCtx = null;
-      }
-
-      // volta a boca pro “fechado”
-      mouth.style.transform = "scale(1, 0.55)";
-      teeth.style.opacity = 0;
-      tongue.style.opacity = 0;
+      hint.style.display = "grid";
+      hint.querySelector(".pill").innerHTML =
+        "<strong>Não consegui acessar o microfone.</strong><br/>" +
+        "Verifique permissões do site (cadeado na barra).";
+      console.error(e);
     }
+  }
 
-    btn.addEventListener('click', async () => {
-      if (running) stop();
-      else await start();
-    });
+  function loop(){
+    if (!running) return;
 
-    // Dica: alguns celulares só liberam getUserMedia em HTTPS ou em arquivo local dependendo do navegador.
-    // Se abrir como arquivo e não funcionar, teste hospedar num HTTPS (até GitHub Pages).
-  </script>
+    analyser.getByteTimeDomainData(data);
+
+    // nível RMS 0..~1
+    let level = computeRms(data) * SENS;
+
+    // suaviza (evita tremidinha)
+    smoothLevel = smoothLevel + (level - smoothLevel) * (1 - SMOOTH);
+    level = smoothLevel;
+
+    // barra
+    const pct = clamp(level * 120, 0, 100);
+    bar.style.width = pct + "%";
+
+    // boca abre: escala Y e altura
+    const open = clamp(OPEN_MIN + level * (OPEN_MAX - OPEN_MIN), OPEN_MIN, OPEN_MAX);
+    const mouthH = clamp(42 + level * 80, 36, 120); // px relativo ao tamanho
+    mouth.style.height = mouthH + "%";
+    mouth.style.transform = `scaleY(${open})`;
+
+    // língua aparece e cresce conforme o som
+    const tOpacity = clamp(level * 2.2, 0, 1);
+    const tScale = clamp(0.72 + level * 0.9, 0.72, 1.55);
+    tongue.style.opacity = tOpacity.toFixed(2);
+    tongue.style.transform = `translateX(-50%) scale(${tScale})`;
+
+    requestAnimationFrame(loop);
+  }
+
+  // IMPORTANTe: microfone não pode iniciar sozinho.
+  // Mas aqui a gente inicia no PRIMEIRO toque em qualquer lugar da tela.
+  const kick = () => startMic();
+  startArea.addEventListener("pointerdown", kick, { once: true });
+  startArea.addEventListener("touchstart", kick, { once: true, passive: true });
+
+})();
+</script>
 </body>
 </html>
